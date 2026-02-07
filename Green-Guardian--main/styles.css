@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Montserrat', sans-serif;
+}
+
+body {
+    background-color: #FFECD1; /* Warm Beige Background */
+    color: #4B5320; /* Olive Green Text */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 0;
+}
+
+/* Header */
+header {
+    background-color: #6BA368; /* Grass Green */
+    color: #FFF;
+    width: 100%;
+    padding: 15px 0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle Shadow */
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+header .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: #FFF;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+header .logo-img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+header ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+header ul li {
+    display: inline-block;
+}
+
+header ul a {
+    text-decoration: none;
+    color: #FFF; /* White Text */
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 4px; /* Rounded Links */
+    transition: background-color 0.3s ease;
+}
+
+header ul a:hover {
+    background-color: #F4A259; /* Golden Yellow */
+}
+
+/* Landing Page Content */
+.landing-page .content .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 140px;
+    min-height: calc(100vh - 80px);
+}
+
+@media (max-width: 767px) {
+    .landing-page .content .container {
+        gap: 0;
+        min-height: calc(100vh - 101px);
+        justify-content: center;
+        flex-direction: column-reverse;
+    }
+}
+
+.landing-page .content .info h1 {
+    color: #6C4F3D; /* Brown for headers */
+    font-size: 44px;
+}
+
+.landing-page .content .info p {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #4A4A4A; /* Neutral text for readability */
+}
+
+.landing-page .content .info button {
+    border: 0;
+    border-radius: 20px;
+    padding: 12px 30px;
+    margin-top: 30px;
+    cursor: pointer;
+    color: #FFF;
+    background-color: #6AA84F; /* Green for action button */
+    transition: background-color 0.3s ease;
+}
+
+.landing-page .content .info button:hover {
+    background-color: #5A9F4A; /* Slightly darker green for hover */
+}
+
+.landing-page .content .image img {
+    max-width: 100%;
+    border-radius: 8px; /* Slightly rounded corners */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+}
+
+/* Footer */
+.landing-page footer {
+    background-color: #4B5320; /* Dark Olive */
+    color: #FFF;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Crops Section */
+.crops-container {
+    position: relative;
+    width: 100%;
+    height: 150px; /* Adjust height */
+    background-color: #6BA368; /* Green background */
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    overflow: hidden;
+    padding: 0 10px;
+}
+
+.crop {
+    position: relative;
+    width: 15px; /* Flower stem width */
+    height: calc(50px * var(--height-factor)); /* Dynamic stem height */
+    background-color: #4B5320; /* Stem color */
+    margin: 0 10px;
+    border-radius: 2px;
+    animation: sway 3s ease-in-out infinite;
+}
+
+.crop::after {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 25px;
+    height: 25px;
+    background-color: var(--flower-color, #F4A259); /* Dynamic flower color */
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(0deg);
+    }
+    50% {
+        transform: rotate(2deg);
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .crops-container {
+        height: 100px;
+    }
+    .crop {
+        width: 10px;
+        height: calc(40px * var(--height-factor));
+    }
+    .crop::after {
+        width: 20px;
+        height: 20px;
+    }
+}
